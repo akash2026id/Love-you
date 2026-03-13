@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>তুমি কি আমাকে ভালোবাসো? 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --pink:#ff6b9d; --deep-pink:#e91e8c; --soft:#ffd6e7; --blush:#fff0f5;
+  --purple:#c77dff; --gold:#ffd700; --teal:#4ecdc4; --dark:#2d1b2e; --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--blush);min-height:100vh;overflow-x:hidden;cursor:none;}
+
+.cursor{position:fixed;width:20px;height:20px;background:var(--pink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:transform .1s;}
+.cursor-trail{position:fixed;width:8px;height:8px;background:var(--soft);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.6;}
+
+.scene{display:none;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;z-index:10;}
+.scene.active{display:flex;}
+
+/* SCENE 0 */
+#s0{background:linear-gradient(135deg,#fff0f5,#ffe4f0,#ffd6e7);}
+.floating-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.float-heart{position:absolute;opacity:.12;animation:floatUp linear infinite;}
+@keyframes floatUp{0%{transform:translateY(110vh) rotate(0);}100%{transform:translateY(-10vh) rotate(360deg);}}
+.q-card{position:relative;z-index:2;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:32px;box-shadow:0 24px 80px rgba(255,107,157,.3);padding:44px 40px 36px;max-width:400px;width:92%;text-align:center;animation:popIn .7s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{transform:scale(.6) translateY(30px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.bear-row{font-size:5rem;animation:sway 2.5s ease-in-out infinite;display:block;margin-bottom:8px;}
+@keyframes sway{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+.q-title{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.9rem;background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:14px 0 28px;}
+.btn-group{position:relative;height:60px;display:flex;justify-content:center;align-items:center;}
+.btn-yes{background:linear-gradient(135deg,var(--pink),var(--deep-pink));color:#fff;border:none;border-radius:50px;padding:15px 44px;font-family:'Hind Siliguri',sans-serif;font-size:1.15rem;font-weight:700;cursor:none;box-shadow:0 8px 25px rgba(255,107,157,.5);transition:transform .2s,box-shadow .2s;z-index:5;}
+.btn-yes:hover{transform:scale(1.1);box-shadow:0 12px 35px rgba(255,107,157,.65);}
+.btn-no{background:#fff;color:var(--pink);border:2px solid var(--pink);border-radius:50px;padding:13px 36px;font-family:'Hind Siliguri',sans-serif;font-size:1.05rem;font-weight:600;cursor:none;position:absolute;white-space:nowrap;z-index:4;}
+@keyframes shake{0%,100%{transform:rotate(0);}20%{transform:rotate(-3deg) translateX(-6px);}40%{transform:rotate(3deg) translateX(6px);}60%{transform:rotate(-2deg) translateX(-4px);}80%{transform:rotate(2deg) translateX(4px);}}
+.do-shake{animation:shake .5s ease;}
+
+/* SCENE 1 */
+#s1{background:linear-gradient(135deg,#1a0a2e,#3d1055,#1a0a2e);overflow:hidden;}
+.s1-content{text-align:center;z-index:2;}
+.s1-emoji{font-size:7rem;animation:popIn .6s cubic-bezier(.34,1.56,.64,1) both;}
+.s1-text{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:2.5rem;color:#fff;margin:16px 0 8px;animation:slideUp .7s .2s cubic-bezier(.34,1.56,.64,1) both;}
+.s1-sub{font-size:1.1rem;color:rgba(255,255,255,.75);animation:slideUp .7s .4s both;}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.s1-next{margin-top:36px;background:linear-gradient(135deg,var(--gold),#ff9f43);border:none;border-radius:50px;padding:15px 44px;font-family:'Hind Siliguri',sans-serif;font-size:1.1rem;font-weight:700;cursor:none;color:#fff;animation:slideUp .7s .6s both;box-shadow:0 8px 30px rgba(255,215,0,.4);}
+.conf{position:fixed;border-radius:2px;pointer-events:none;z-index:1;animation:confFall linear forwards;}
+@keyframes confFall{0%{opacity:1;transform:translateY(-10px) rotate(0);}100%{opacity:0;transform:translateY(110vh) rotate(720deg);}}
+.star-burst{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.star-el{position:absolute;animation:starPop 1s ease-out forwards;}
+@keyframes starPop{0%{transform:scale(0) rotate(0);opacity:1;}60%{transform:scale(1.5) rotate(180deg);opacity:1;}100%{transform:scale(.8) rotate(360deg);opacity:0;}}
+
+/* SCENE 2 */
+#s2{background:linear-gradient(160deg,#ffecd2,#fcb69f,#ffecd2);background-size:200% 200%;animation:bgShift 4s ease infinite alternate;}
+@keyframes bgShift{0%{background-position:0% 0%;}100%{background-position:100% 100%;}}
+.letter-envelope{font-size:5rem;animation:envOpen 1s .3s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes envOpen{0%{transform:scale(0) rotate(-20deg);}60%{transform:scale(1.2) rotate(10deg);}100%{transform:scale(1) rotate(0);}}
+.letter-card{background:rgba(255,255,255,.92);border-radius:20px;padding:32px 28px;max-width:360px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(252,100,60,.25);animation:popIn .6s .5s cubic-bezier(.34,1.56,.64,1) both;margin-top:16px;}
+.letter-title{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.5rem;color:#e05c2a;margin-bottom:16px;}
+.letter-lines p{font-size:1rem;line-height:2;color:#5a3a2a;opacity:0;animation:fadeIn .5s forwards;}
+.letter-lines p:nth-child(1){animation-delay:.8s;}
+.letter-lines p:nth-child(2){animation-delay:1.2s;}
+.letter-lines p:nth-child(3){animation-delay:1.6s;}
+.letter-lines p:nth-child(4){animation-delay:2.0s;}
+.letter-lines p:nth-child(5){animation-delay:2.4s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.s2-next{margin-top:24px;background:linear-gradient(135deg,#e05c2a,#fcb69f);border:none;border-radius:50px;padding:13px 40px;font-family:'Hind Siliguri',sans-serif;font-size:1rem;font-weight:700;cursor:none;color:#fff;box-shadow:0 6px 20px rgba(224,92,42,.4);opacity:0;animation:fadeIn .5s 2.8s forwards;}
+
+/* SCENE 3 */
+#s3{background:#0a0a1a;overflow:hidden;}
+.stars-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.twink{position:absolute;background:#fff;border-radius:50%;animation:twinkle linear infinite;}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8);}50%{opacity:1;transform:scale(1.3);}}
+.promise-box{z-index:2;text-align:center;padding:0 20px;}
+.promise-moon{font-size:5rem;animation:moonFloat 3s ease-in-out infinite;}
+@keyframes moonFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+.promise-title{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:2rem;color:#fff;margin:16px 0 24px;text-shadow:0 0 30px rgba(199,125,255,.8);}
+.promises{display:grid;gap:12px;max-width:340px;width:90%;margin:0 auto;}
+.promise-item{background:rgba(255,255,255,.07);border:1px solid rgba(199,125,255,.3);border-radius:14px;padding:13px 18px;color:#e8cfff;font-size:.95rem;font-weight:500;display:flex;align-items:center;gap:10px;opacity:0;animation:slideInL .5s forwards;}
+.promise-item:nth-child(1){animation-delay:.4s;}
+.promise-item:nth-child(2){animation-delay:.7s;}
+.promise-item:nth-child(3){animation-delay:1.0s;}
+.promise-item:nth-child(4){animation-delay:1.3s;}
+.promise-item:nth-child(5){animation-delay:1.6s;}
+@keyframes slideInL{from{opacity:0;transform:translateX(-30px);}to{opacity:1;transform:translateX(0);}}
+.s3-next{margin-top:28px;background:linear-gradient(135deg,var(--purple),#7b2fff);border:none;border-radius:50px;padding:14px 44px;font-family:'Hind Siliguri',sans-serif;font-size:1.05rem;font-weight:700;cursor:none;color:#fff;box-shadow:0 8px 30px rgba(123,47,255,.5);opacity:0;animation:fadeIn .5s 2.1s forwards;}
+
+/* SCENE 4 */
+#s4{background:linear-gradient(160deg,#e8f5e9,#c8e6c9,#a5d6a7);overflow-y:auto;align-items:flex-start;padding:40px 0;}
+.tl-wrap{z-index:2;width:100%;max-width:400px;padding:0 20px;margin:0 auto;}
+.tl-header{text-align:center;margin-bottom:30px;}
+.tl-header .tl-em{font-size:4rem;animation:bigPop .6s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes bigPop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.tl-header h2{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.8rem;color:#2d5a27;margin-top:10px;}
+.tl-item{display:flex;gap:16px;margin-bottom:22px;opacity:0;animation:slideInL .5s forwards;}
+.tl-item:nth-child(2){animation-delay:.3s;}
+.tl-item:nth-child(3){animation-delay:.55s;}
+.tl-item:nth-child(4){animation-delay:.8s;}
+.tl-item:nth-child(5){animation-delay:1.05s;}
+.tl-item:nth-child(6){animation-delay:1.3s;}
+.tl-item:nth-child(7){animation-delay:1.55s;}
+.tl-icon{width:50px;height:50px;min-width:50px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 14px rgba(45,90,39,.2);}
+.tl-body{background:rgba(255,255,255,.82);border-radius:16px;padding:13px 16px;flex:1;}
+.tl-body h4{font-size:.95rem;font-weight:700;color:#2d5a27;margin-bottom:4px;}
+.tl-body p{font-size:.85rem;color:#4a7a44;line-height:1.6;}
+.s4-next{display:block;width:100%;margin-top:10px;background:linear-gradient(135deg,#43a047,#1b5e20);border:none;border-radius:50px;padding:15px;font-family:'Hind Siliguri',sans-serif;font-size:1.05rem;font-weight:700;cursor:none;color:#fff;box-shadow:0 8px 25px rgba(67,160,71,.4);opacity:0;animation:fadeIn .5s 2.1s forwards;}
+
+/* SCENE 5 */
+#s5{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);overflow:hidden;}
+.hr-content{z-index:2;text-align:center;}
+.hr-title{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:2.2rem;color:#fff;margin-bottom:8px;animation:popIn .6s cubic-bezier(.34,1.56,.64,1) both;}
+.hr-sub{color:rgba(255,255,255,.65);font-size:1rem;animation:slideUp .6s .2s both;}
+.heart-counter{font-size:5rem;font-weight:700;color:var(--pink);text-shadow:0 0 40px rgba(255,107,157,.7);animation:popIn .6s .3s cubic-bezier(.34,1.56,.64,1) both;margin:20px 0 6px;display:block;}
+.heart-label{color:rgba(255,255,255,.5);font-size:.9rem;letter-spacing:2px;}
+.rain-heart{position:fixed;pointer-events:none;z-index:1;animation:rainFall linear forwards;top:-40px;}
+@keyframes rainFall{0%{transform:translateY(0) rotate(0) scale(1);opacity:.9;}80%{opacity:.9;}100%{transform:translateY(110vh) rotate(360deg) scale(.3);opacity:0;}}
+.s5-next{margin-top:32px;background:linear-gradient(135deg,var(--pink),var(--deep-pink));border:none;border-radius:50px;padding:14px 44px;font-family:'Hind Siliguri',sans-serif;font-size:1.05rem;font-weight:700;cursor:none;color:#fff;box-shadow:0 8px 30px rgba(255,107,157,.5);animation:slideUp .6s .8s both;}
+
+/* SCENE 6 */
+#s6{background:linear-gradient(135deg,#fff9c4,#fff176,#ffee58);}
+.quiz-wrap{z-index:2;width:92%;max-width:400px;}
+.quiz-header{text-align:center;margin-bottom:22px;}
+.quiz-header .qz-em{font-size:3.5rem;animation:bigPop .5s cubic-bezier(.34,1.56,.64,1) both;}
+.quiz-header h2{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.6rem;color:#5d4037;margin-top:8px;}
+.quiz-card{background:rgba(255,255,255,.87);border-radius:22px;padding:24px 20px;box-shadow:0 16px 50px rgba(93,64,55,.15);text-align:center;}
+.quiz-prog{font-size:.85rem;color:#8d6e63;font-weight:600;margin-bottom:16px;}
+.quiz-q{font-size:1.08rem;font-weight:600;color:#4a2c0a;margin-bottom:18px;line-height:1.7;}
+.quiz-opts{display:grid;gap:10px;}
+.quiz-opt{background:#fff;border:2px solid #f0d580;border-radius:14px;padding:13px 16px;font-family:'Hind Siliguri',sans-serif;font-size:.95rem;font-weight:600;color:#5d4037;cursor:none;transition:all .2s;text-align:left;}
+.quiz-opt:hover{background:#fff9c4;border-color:#f9a825;transform:scale(1.02);}
+.quiz-opt.correct{background:#c8e6c9;border-color:#43a047;color:#1b5e20;}
+.quiz-opt.wrong{background:#ffcdd2;border-color:#e53935;color:#b71c1c;}
+.quiz-score-banner{display:none;text-align:center;padding:18px 0;}
+.quiz-score-banner .qs-em{font-size:4rem;}
+.quiz-score-banner h3{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.4rem;color:#5d4037;margin:10px 0 6px;}
+.quiz-score-banner p{color:#8d6e63;}
+.s6-next{display:none;margin-top:18px;background:linear-gradient(135deg,#f9a825,#e65100);border:none;border-radius:50px;padding:14px 40px;font-family:'Hind Siliguri',sans-serif;font-size:1rem;font-weight:700;cursor:none;color:#fff;box-shadow:0 6px 22px rgba(249,168,37,.5);}
+
+/* SCENE 7 */
+#s7{background:#0d0d0d;overflow:hidden;}
+.finale-bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.finale-ring{position:absolute;border-radius:50%;border:2px solid rgba(255,107,157,.2);top:50%;left:50%;transform:translate(-50%,-50%);animation:expandRing 3s ease-out forwards;}
+@keyframes expandRing{from{width:0;height:0;opacity:.8;}to{width:200vmax;height:200vmax;opacity:0;}}
+.finale-content{z-index:2;text-align:center;padding:20px;animation:popIn 1s .5s cubic-bezier(.34,1.56,.64,1) both;}
+.finale-big{font-size:6rem;display:block;animation:heartbeat 1.2s ease-in-out infinite;}
+@keyframes heartbeat{0%,100%{transform:scale(1);}14%{transform:scale(1.18);}28%{transform:scale(1);}42%{transform:scale(1.12);}}
+.finale-title{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:2.4rem;background:linear-gradient(90deg,var(--pink),var(--gold),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.4;margin:16px 0 10px;}
+.finale-sub{color:rgba(255,255,255,.65);font-size:1.05rem;line-height:1.8;max-width:320px;margin:0 auto 24px;}
+.finale-hearts-row{font-size:2.4rem;margin:14px 0;letter-spacing:4px;animation:pulseRow 2s ease-in-out infinite;}
+@keyframes pulseRow{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+.restart-btn{background:linear-gradient(135deg,var(--pink),var(--purple));border:none;border-radius:50px;padding:14px 40px;font-family:'Hind Siliguri',sans-serif;font-size:1rem;font-weight:700;cursor:none;color:#fff;box-shadow:0 8px 30px rgba(255,107,157,.5);margin-top:8px;}
+
+.progress-dots{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,107,157,.3);transition:all .3s;}
+.dot.active{background:var(--pink);transform:scale(1.4);}
+.dot.done{background:rgba(255,107,157,.6);}
+
+.overlay{position:fixed;inset:0;background:#fff;z-index:500;opacity:0;pointer-events:none;transition:opacity .35s;}
+.overlay.flash{opacity:1;pointer-events:all;}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+<div class="progress-dots" id="progressDots"></div>
+<div class="overlay" id="overlay"></div>
+
+<!-- SCENE 0: প্রশ্ন -->
+<div class="scene active" id="s0">
+  <div class="floating-bg" id="floatingBg"></div>
+  <div class="q-card" id="qCard">
+    <span class="bear-row">🐻💕🐼</span>
+    <div class="q-title">তুমি কি আমাকে ভালোবাসো?</div>
+    <div class="btn-group" id="btnGroup">
+      <button class="btn-yes" id="yesBtn" onclick="onYes()">হ্যাঁ 💖</button>
+      <button class="btn-no"  id="noBtn"  onclick="onNo()">না</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCENE 1: বিস্ফোরণ -->
+<div class="scene" id="s1">
+  <div class="star-burst" id="starBurst"></div>
+  <div class="s1-content">
+    <div class="s1-emoji">🥰</div>
+    <div class="s1-text">জানতাম! 💕</div>
+    <div class="s1-sub">আমার বুকটা এইমাত্র লাফ দিল ✨</div>
+    <button class="s1-next" onclick="goScene(2)">তোমার জন্য যা লিখলাম দেখো 💌</button>
+  </div>
+</div>
+
+<!-- SCENE 2: চিঠি -->
+<div class="scene" id="s2">
+  <div class="letter-envelope">💌</div>
+  <div class="letter-card">
+    <div class="letter-title">তোমার জন্য একটা চিঠি~</div>
+    <div class="letter-lines">
+      <p>তোমার সাথে প্রতিটা দিন যেন জাদুর মতো ✨</p>
+      <p>তোমার হাসিটা পৃথিবীর সবচেয়ে সুন্দর জিনিস 🌸</p>
+      <p>আবার জন্ম নিলেও তোমাকেই বেছে নিতাম 💕</p>
+      <p>তুমি শুধু থাকলেই সব কিছু আলোকিত হয়ে যায় 🌟</p>
+      <p>— সবসময় তোমার, চিরকালের জন্য 🐻</p>
+    </div>
+    <button class="s2-next" onclick="goScene(3)">তোমাকে দেওয়া আমার প্রতিশ্রুতি 🌙</button>
+  </div>
+</div>
+
+<!-- SCENE 3: তারার প্রতিশ্রুতি -->
+<div class="scene" id="s3">
+  <div class="stars-canvas" id="starsCanvas"></div>
+  <div class="promise-box">
+    <div class="promise-moon">🌙</div>
+    <div class="promise-title">আমি প্রতিশ্রুতি দিচ্ছি...</div>
+    <div class="promises">
+      <div class="promise-item">🤝 সবসময় তোমার পাশে থাকব</div>
+      <div class="promise-item">😂 প্রতিদিন তোমাকে হাসাব</div>
+      <div class="promise-item">🛡️ তোমার হাসিকে যেকোনো মূল্যে রক্ষা করব</div>
+      <div class="promise-item">🤫 তোমার সব গোপন কথা নিরাপদ রাখব</div>
+      <div class="promise-item">💕 তোমার সবচেয়ে খারাপ দিনেও ভালোবাসব</div>
+    </div>
+    <button class="s3-next" onclick="goScene(4)">আমাদের সেরা স্মৃতিগুলো 📸</button>
+  </div>
+</div>
+
+<!-- SCENE 4: টাইমলাইন -->
+<div class="scene" id="s4">
+  <div class="tl-wrap">
+    <div class="tl-header"><div class="tl-em">📸</div><h2>আমাদের গল্প 💚</h2></div>
+    <div class="tl-item"><div class="tl-icon">👀</div><div class="tl-body"><h4>প্রথম যেদিন তোমাকে দেখলাম</h4><p>মনে হলো — আরে, এ কে? 😍</p></div></div>
+    <div class="tl-item"><div class="tl-icon">💬</div><div class="tl-body"><h4>প্রথম কথা বলার রাতটা</h4><p>তোমার সাথে কথা বলতে বলতে কখন যে রাত শেষ হয়ে গেল 🌙</p></div></div>
+    <div class="tl-item"><div class="tl-icon">😂</div><div class="tl-body"><h4>সেই পাগলের মতো হাসির মুহূর্ত</h4><p>পেট ব্যথা হয়ে গেল, তবু শেষ করতে চাইনি 🤣</p></div></div>
+    <div class="tl-item"><div class="tl-icon">🤝</div><div class="tl-body"><h4>যেদিন তুমি আমার পাশে ছিলে</h4><p>সেদিনই বুঝলাম — এই মানুষটা অন্যরকম 💕</p></div></div>
+    <div class="tl-item"><div class="tl-icon">🌟</div><div class="tl-body"><h4>এই মুহূর্তে, এখনই</h4><p>তুমি হ্যাঁ বললে — আমি পৃথিবীর সবচেয়ে সুখী মানুষ 🥰</p></div></div>
+    <div class="tl-item"><div class="tl-icon">🔮</div><div class="tl-body"><h4>সামনে যা আসছে</h4><p>তোমার সাথে আরো অনেক স্মৃতি বানাতে চাই ✨</p></div></div>
+    <button class="s4-next" onclick="goScene(5)">কতগুলো হার্ট পাঠাব? 💗</button>
+  </div>
+</div>
+
+<!-- SCENE 5: হার্ট বৃষ্টি -->
+<div class="scene" id="s5">
+  <div class="hr-content">
+    <div class="hr-title">তোমাকে হার্ট পাঠাচ্ছি...</div>
+    <div class="hr-sub">প্রতিটা হার্ট শুধুমাত্র তোমার জন্য 💕</div>
+    <span class="heart-counter" id="heartCounter">0</span>
+    <div class="heart-label">টি হার্ট পাঠানো হয়েছে</div>
+    <button class="s5-next" onclick="goScene(6)">একটু কুইজ দেবে? 🧠</button>
+  </div>
+</div>
+
+<!-- SCENE 6: কুইজ -->
+<div class="scene" id="s6">
+  <div class="quiz-wrap">
+    <div class="quiz-header"><div class="qz-em">🧠</div><h2>আমাকে কতটুকু চেনো?</h2></div>
+    <div class="quiz-card">
+      <div class="quiz-prog" id="quizProg">প্রশ্ন ১ / ৫</div>
+      <div id="quizQArea">
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+      </div>
+      <div class="quiz-score-banner" id="quizScoreBanner">
+        <div class="qs-em" id="qsEm"></div>
+        <h3 id="qsTitle"></h3>
+        <p id="qsSub"></p>
+      </div>
+      <button class="s6-next" id="s6Next" onclick="goScene(7)">গ্র্যান্ড ফিনালে দেখো! 🎆</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCENE 7: গ্র্যান্ড ফিনালে -->
+<div class="scene" id="s7">
+  <div class="finale-bg" id="finaleBg"></div>
+  <div class="finale-content">
+    <span class="finale-big">❤️</span>
+    <div class="finale-title">তুমি আমার মানুষ 💕</div>
+    <div class="finale-sub">তোমাকে ছাড়া এই দুনিয়া অসম্পূর্ণ।<br/>তুমি থাকার জন্য ধন্যবাদ। শুধু তুমি হওয়ার জন্য ধন্যবাদ। 🌸</div>
+    <div class="finale-hearts-row">💖💗💓💞💕</div>
+    <button class="restart-btn" onclick="restart()">🔄 আবার শুরু করো</button>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cur=document.getElementById('cursor'),trl=document.getElementById('cursorTrail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+setInterval(()=>{tx+=(mx-tx)*.15;ty+=(my-ty)*.15;trl.style.left=tx+'px';trl.style.top=ty+'px';},16);
+document.addEventListener('click',e=>{
+  const h=document.createElement('div');
+  h.textContent=['💕','💗','✨','🌸'][Math.floor(Math.random()*4)];
+  h.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:1.2rem;pointer-events:none;z-index:9999;animation:ch .8s forwards;transform:translate(-50%,-50%)`;
+  document.body.appendChild(h);setTimeout(()=>h.remove(),800);
+});
+const css=document.createElement('style');
+css.textContent='@keyframes ch{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}60%{opacity:1;transform:translate(-50%,-120%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-200%) scale(.8)}}';
+document.head.appendChild(css);
+
+// Progress dots
+const dotsEl=document.getElementById('progressDots');
+for(let i=0;i<8;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');dotsEl.appendChild(d);}
+function updateDots(n){[...dotsEl.children].forEach((d,i)=>{d.className='dot'+(i===n?' active':(i<n?' done':''));});}
+
+// Floating hearts
+const fbg=document.getElementById('floatingBg');
+for(let i=0;i<20;i++){
+  const s=document.createElement('span');s.className='float-heart';
+  s.textContent=['💕','💗','💓','💞','🌸','✨'][Math.floor(Math.random()*6)];
+  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(7+Math.random()*9)+'s';
+  s.style.animationDelay=(Math.random()*8)+'s';s.style.fontSize=(1+Math.random()*1.2)+'rem';
+  fbg.appendChild(s);
+}
+
+// Scene 0: না বাটন ক্যাওস
+let noCount=0;
+const noMsgs=['না 😔','সত্যিই? 🥺','প্লিজ? 🙏','নিশ্চিত? 😢','ভেবে দেখো 💔','শেষ সুযোগ 😭','ভুল করছো! 😤','তুমি কি ঠিক আছো? 🤔'];
+function onNo(){
+  noCount++;
+  const card=document.getElementById('qCard'),noBtn=document.getElementById('noBtn'),yesBtn=document.getElementById('yesBtn');
+  card.classList.remove('do-shake');void card.offsetWidth;card.classList.add('do-shake');
+  const sc=Math.min(1+noCount*.18,2.2);yesBtn.style.transform=`scale(${sc})`;
+  const maxR=window.innerWidth*.35,maxD=130;
+  noBtn.style.position='absolute';
+  noBtn.style.transform=`translate(${(Math.random()-.5)*2*maxR}px,${(Math.random()-.5)*2*maxD}px)`;
+  noBtn.style.opacity=Math.max(.2,1-noCount*.1);
+  noBtn.style.fontSize=Math.max(.6,1.05-noCount*.07)+'rem';
+  noBtn.textContent=noMsgs[Math.min(noCount,noMsgs.length-1)];
+  for(let i=0;i<5;i++){
+    const h=document.createElement('div');h.textContent='💔';
+    h.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${Math.random()*60+20}vh;font-size:1.5rem;pointer-events:none;z-index:9999;animation:floatUp 2s forwards;opacity:.7`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),2000);
+  }
+}
+
+let currentScene=0,heartInterval=null,fwInterval=null;
+const overlay=document.getElementById('overlay');
+function goScene(n){
+  overlay.classList.add('flash');
+  setTimeout(()=>{
+    document.querySelector('.scene.active')?.classList.remove('active');
+    document.getElementById('s'+n)?.classList.add('active');
+    currentScene=n;updateDots(n);
+    overlay.classList.remove('flash');
+    initScene(n);
+  },350);
+}
+function initScene(n){
+  if(n===1)initS1();
+  if(n===3)initS3();
+  if(n===5)initS5();
+  if(n===6)initS6();
+  if(n===7)initS7();
+}
+
+function onYes(){goScene(1);}
+
+function initS1(){
+  spawnConfetti(120);
+  const sb=document.getElementById('starBurst');sb.innerHTML='';
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div');s.className='star-el';
+    s.textContent=['⭐','✨','💫','🌟'][Math.floor(Math.random()*4)];
+    s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';
+    s.style.fontSize=(1+Math.random()*2)+'rem';
+    s.style.animationDelay=Math.random()*.8+'s';
+    sb.appendChild(s);setTimeout(()=>s.remove(),2000);
+  }
+}
+function spawnConfetti(count){
+  const colors=['#ff6b9d','#ffb3d1','#ff3f80','#ffd6e7','#c77dff','#ffd700','#4ecdc4','#fff'];
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');c.className='conf';
+      c.style.left=Math.random()*100+'vw';c.style.top='-10px';
+      c.style.background=colors[Math.floor(Math.random()*colors.length)];
+      c.style.animationDuration=(2.5+Math.random()*2)+'s';
+      c.style.borderRadius=Math.random()>.5?'50%':'2px';
+      c.style.width=c.style.height=(6+Math.random()*8)+'px';
+      document.body.appendChild(c);setTimeout(()=>c.remove(),5000);
+    },i*25);
+  }
+}
+
+function initS3(){
+  const sc=document.getElementById('starsCanvas');sc.innerHTML='';
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div');s.className='twink';
+    const sz=1+Math.random()*3;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-duration:${1.5+Math.random()*3}s;animation-delay:${Math.random()*3}s`;
+    sc.appendChild(s);
+  }
+}
+
+function initS5(){
+  let count=0;document.getElementById('heartCounter').textContent='০';
+  if(heartInterval)clearInterval(heartInterval);
+  const emojis=['💕','💗','💓','💞','❤️','🩷'];
+  const bnNums=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(n){return String(n).split('').map(d=>bnNums[+d]||d).join('');}
+  heartInterval=setInterval(()=>{
+    if(currentScene!==5){clearInterval(heartInterval);return;}
+    count++;document.getElementById('heartCounter').textContent=toBn(count);
+    const h=document.createElement('div');h.className='rain-heart';
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(2+Math.random()*2.5)+'s';
+    h.style.fontSize=(1+Math.random()*2)+'rem';
+    document.body.appendChild(h);setTimeout(()=>h.remove(),5000);
+  },80);
+}
+
+// Quiz
+const quizData=[
+  {q:"তোমাকে দেখলে আমার বুকে কী হয়? 🤔",opts:["একটু লাফ দেয় 💓","কিছুই না","গুলিয়ে যায়","উপরের সবগুলো 😂"],correct:0},
+  {q:"দিনে কতবার তোমার কথা মাথায় আসে? 💭",opts:["একবার","দু-একবার","গুনে শেষ করা যায় না ✨","একদমই না"],correct:2},
+  {q:"তোমার সবচেয়ে ভালো কোন জিনিসটা? 😊",opts:["তোমার গলার স্বর","তোমার হাসি 🌸","তোমার হাসার ভঙ্গি","আসলে সবকিছু 💕"],correct:3},
+  {q:"তোমার জন্য কতক্ষণ অপেক্ষা করতে পারব? ⏳",opts:["৫ মিনিট","এক ঘণ্টা","একদিন","সারাজীবন 🌙"],correct:3},
+  {q:"তুমি না থাকলে আমার কী হতো? 😭",opts:["ঠিকঠাক থাকতাম 🙃","মানিয়ে নিতাম","একটু কষ্ট হতো","একদম হারিয়ে যেতাম 💔"],correct:3},
+];
+let qIdx=0,quizScr=0,answered=false;
+function initS6(){qIdx=0;quizScr=0;answered=false;showQ();}
+function showQ(){
+  answered=false;
+  document.getElementById('quizProg').textContent=`প্রশ্ন ${qIdx+1} / ${quizData.length}`;
+  document.getElementById('quizQ').textContent=quizData[qIdx].q;
+  const opts=document.getElementById('quizOpts');opts.innerHTML='';
+  quizData[qIdx].opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='quiz-opt';b.textContent=o;
+    b.onclick=()=>answer(i,b,opts);opts.appendChild(b);
+  });
+  document.getElementById('quizQArea').style.display='block';
+  document.getElementById('quizScoreBanner').style.display='none';
+  document.getElementById('s6Next').style.display='none';
+}
+function answer(i,btn,opts){
+  if(answered)return;answered=true;
+  const correct=quizData[qIdx].correct;
+  [...opts.children].forEach((b,idx)=>{b.style.pointerEvents='none';if(idx===correct)b.classList.add('correct');else if(idx===i&&i!==correct)b.classList.add('wrong');});
+  if(i===correct)quizScr++;
+  setTimeout(()=>{qIdx++;if(qIdx<quizData.length)showQ();else showResult();},1200);
+}
+function showResult(){
+  document.getElementById('quizQArea').style.display='none';
+  const sb=document.getElementById('quizScoreBanner');sb.style.display='block';
+  const ems=['😅','🙂','😊','😍','🥰'];
+  const titles=['এখনো শিখছো! 😅','এগিয়ে যাচ্ছো 💛','বেশ ভালো! 🌟','প্রায় পারফেক্ট! 💕','তুমি আমাকে সবচেয়ে ভালো চেনো! 🥰'];
+  const subs=['একসাথে আরো জানব 🤝','আরেকটু মনোযোগ দাও! 😄','সত্যিই অবাক হলাম! ✨','তুমি সত্যিই আমাকে ভালোবাসো 💓','এটাই প্রমাণ! ❤️'];
+  const idx=Math.min(quizScr,4);
+  document.getElementById('qsEm').textContent=ems[idx];
+  document.getElementById('qsTitle').textContent=`${quizScr}/৫ – ${titles[idx]}`;
+  document.getElementById('qsSub').textContent=subs[idx];
+  document.getElementById('quizProg').textContent='শেষ! 🎉';
+  const nb=document.getElementById('s6Next');nb.style.display='block';nb.style.opacity='0';nb.style.animation='fadeIn .5s .5s forwards';
+}
+
+function initS7(){
+  spawnConfetti(160);
+  launchFireworks();
+  const fb=document.getElementById('finaleBg');fb.innerHTML='';
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      const r=document.createElement('div');r.className='finale-ring';fb.appendChild(r);
+      setTimeout(()=>r.remove(),3100);
+    },i*600);
+  }
+}
+function launchFireworks(){
+  if(fwInterval)clearInterval(fwInterval);
+  const cols=['#ff6b9d','#ffd700','#c77dff','#4ecdc4','#ff3f80','#fff'];
+  fwInterval=setInterval(()=>{
+    if(currentScene!==7){clearInterval(fwInterval);return;}
+    const x=20+Math.random()*60,y=10+Math.random()*60;
+    for(let i=0;i<14;i++){
+      const p=document.createElement('div');
+      p.style.cssText=`position:fixed;left:${x}vw;top:${y}vh;width:6px;height:6px;border-radius:50%;background:${cols[Math.floor(Math.random()*cols.length)]};pointer-events:none;z-index:1;`;
+      document.body.appendChild(p);
+      const angle=(i/14)*Math.PI*2,dist=50+Math.random()*70;
+      const dx=Math.cos(angle)*dist,dy=Math.sin(angle)*dist;
+      const dur=900+Math.random()*500;let start=null;
+      (function(el,ddx,ddy,ddur){
+        function step(ts){if(!start)start=ts;const prog=(ts-start)/ddur;if(prog>=1){el.remove();return;}el.style.transform=`translate(${ddx*prog}px,${ddy*prog}px)`;el.style.opacity=1-prog;requestAnimationFrame(step);}
+        requestAnimationFrame(step);
+      })(p,dx,dy,dur);
+    }
+  },500);
+}
+
+function restart(){
+  noCount=0;
+  const noBtn=document.getElementById('noBtn'),yesBtn=document.getElementById('yesBtn');
+  noBtn.style.transform='translate(0,0)';noBtn.style.opacity='1';noBtn.style.fontSize='1.05rem';noBtn.textContent='না';
+  yesBtn.style.transform='scale(1)';
+  if(fwInterval){clearInterval(fwInterval);fwInterval=null;}
+  if(heartInterval){clearInterval(heartInterval);heartInterval=null;}
+  goScene(0);
+}
+</script>
+</body>
+</html>
